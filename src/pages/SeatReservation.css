@@ -1,0 +1,257 @@
+/* SeatReservation.css - Comprehensive styling for the redesigned Seat Reservation page */
+
+/* Reuse existing gov-card styling with glassmorphism */
+.gov-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* Page container */
+.seat-reservation-page {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header with back button */
+.sr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sr-header .back-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary-navy);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.sr-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+/* Bus info header */
+.bus-info-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+}
+.bus-info-left h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.bus-number {
+  margin: 0.2rem 0;
+  color: var(--text-muted);
+}
+.bus-route {
+  margin: 0;
+  color: var(--text-muted);
+}
+.bus-status-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: white;
+}
+
+/* Current location card */
+.current-location-card {
+  padding: 1rem;
+}
+.current-location-card h4 {
+  margin-bottom: 0.5rem;
+  color: var(--primary-navy);
+}
+.current-location-card p {
+  margin: 0.3rem 0;
+  color: var(--text-muted);
+}
+
+/* Statistic cards grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+.stat-card {
+  text-align: center;
+  padding: 0.8rem;
+}
+.stat-card h5 {
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.stat-card p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+/* Compact map card */
+.compact-map-card {
+  position: relative;
+  cursor: pointer;
+}
+.compact-map-card .see-map-btn {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-gold);
+  color: white;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Full‑screen map modal */
+.map-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.map-modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  max-width: 90vw;
+  max-height: 80vh;
+  position: relative;
+}
+.close-modal {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Seat grid section */
+.seat-grid-section {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.seat-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+.seat-grid-header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary-navy);
+}
+.seat-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Seat grid layout (rows of 6) */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+}
+.seat {
+  background: #e5e7eb; /* default occupied/disabled */
+  border-radius: 4px;
+  padding: 0.6rem 0;
+  text-align: center;
+  font-weight: 600;
+  color: #374151;
+}
+.seat.available {
+  background: #d1fae5; /* greenish for available */
+  color: #065f46;
+}
+.seat.occupied {
+  background: #d1d5db; /* gray for occupied */
+  color: #374151;
+}
+
+/* Reservation message */
+.reservation-msg {
+  text-align: center;
+  font-weight: 600;
+  color: #16a34a; /* success green */
+}
+
+/* Sticky bottom bar */
+.sticky-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-slate);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+}
+.sticky-bottom-bar .vacant-info {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.confirm-btn {
+  background: var(--accent-gold);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.confirm-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+.confirm-btn:hover:not(:disabled) {
+  background: #d97706; /* slightly darker gold */
+}
+
+/* Ensure map container respects rounded corners */
+.leaflet-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .seat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-navy: #0b2240;
+  --primary-navy-light: #163964;
+  --accent-gold: #d4af37;
+  --accent-gold-dark: #b6922e;
+  --accent-gold-light: #f9e7b9;
+  --bg-slate: #f8fafc;
+  --border-slate: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --success-green: #15803d;
+  --danger-red: #991b1b;
+  --warning-bg: #fffbeb;
+  --warning-border: #fef08a;
+  --font-header: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-slate);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-header);
+  font-weight: 600;
+  color: var(--primary-navy);
+  margin-top: 0;
+}
+
+/* Official Government Ribbon */
+.gov-ribbon {
+  background-color: #08162b;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.35rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--accent-gold);
+  letter-spacing: 0.05em;
+}
+
+.gov-ribbon-flag {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.gov-ribbon-flag span {
+  width: 8px;
+  height: 12px;
+}
+.gov-ribbon-flag .saffron { background-color: #ff9933; }
+.gov-ribbon-flag .white { background-color: #ffffff; }
+.gov-ribbon-flag .green { background-color: #128807; }
+
+/* Main Government Header Navbar */
+.gov-navbar {
+  background-color: var(--primary-navy);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.gov-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.gov-navbar-logo {
+  height: 55px;
+  width: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.25));
+}
+
+.gov-navbar-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.gov-navbar-title-main {
+  font-family: var(--font-header);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.gov-navbar-title-sub {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-top: 0.1rem;
+}
+
+.gov-navbar-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Premium Navigation Toggles */
+.gov-nav-btn {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-header);
+}
+
+.gov-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.gov-nav-btn.active {
+  background-color: var(--accent-gold);
+  color: var(--primary-navy);
+  border-color: var(--accent-gold);
+  box-shadow: 0 2px 6px rgba(212, 175, 55, 0.3);
+}
+
+/* UI Standard Inputs */
+input, select, textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.35rem 0 0.85rem;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-slate);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-navy-light);
+  box-shadow: 0 0 0 3px rgba(22, 57, 100, 0.15);
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* General Buttons */
+.gov-btn {
+  background-color: var(--primary-navy);
+  color: white;
+  border: 1px solid var(--primary-navy);
+  padding: 0.6rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-header);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gov-btn:hover {
+  background-color: var(--primary-navy-light);
+  border-color: var(--primary-navy-light);
+  transform: translateY(-1px);
+}
+
+.gov-btn-accent {
+  background-color: var(--accent-gold);
+  color: var(--primary-navy);
+  border-color: var(--accent-gold);
+}
+
+.gov-btn-accent:hover {
+  background-color: var(--accent-gold-dark);
+  border-color: var(--accent-gold-dark);
+}
+
+.gov-btn-danger {
+  background-color: var(--danger-red);
+  color: white;
+  border-color: var(--danger-red);
+}
+
+.gov-btn-danger:hover {
+  background-color: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+.gov-btn-success {
+  background-color: var(--success-green);
+  color: white;
+  border-color: var(--success-green);
+}
+
+.gov-btn-success:hover {
+  background-color: #14532d;
+  border-color: #14532d;
+}
+
+/* Admin / Dashboard Cards */
+.gov-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border-slate);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.gov-card-header {
+  border-bottom: 2px solid var(--border-slate);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Warning & Security Notices */
+.security-notice {
+  background-color: var(--warning-bg);
+  border-left: 4px solid var(--danger-red);
+  border-right: 1px solid var(--warning-border);
+  border-top: 1px solid var(--warning-border);
+  border-bottom: 1px solid var(--warning-border);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin: 1.25rem 0;
+  font-size: 0.75rem;
+  color: #78350f;
+  line-height: 1.4;
+}
+
+.security-notice strong {
+  color: var(--danger-red);
+  font-family: var(--font-header);
+}
+
+/* Portal Footer */
+.gov-footer {
+  background-color: #0b1320;
+  color: #64748b;
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  border-top: 4px solid var(--accent-gold);
+  margin-top: 4rem;
+}
+
+.gov-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.gov-footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.gov-footer-links a:hover {
+  color: var(--accent-gold);
+}
